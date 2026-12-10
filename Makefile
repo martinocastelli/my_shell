@@ -14,7 +14,7 @@ EXE = main.out
 BUILD_DIR := ./build
 SRC_DIR := ./src
 SEARCH_DEPTH := 10
-EXTRA_CFLAGS := 
+EXTRA_CFLAGS := -fanalyzer 
 EXTRA_LDFLAGS :=
 
 SRCS := $(shell find $(SRC_DIR) -maxdepth $(SEARCH_DEPTH) -name "*.c") # find source
@@ -29,6 +29,9 @@ all: $(EXE)
 
 .PHONY: $(EXE)
 $(EXE): $(BUILD_DIR)/$(target)/$(EXE) | CHECK_TARGET
+ifeq ($(target), release)
+	strip $<
+endif
 	ln -sf $< $@
 	@echo "--------------------------------------------------------------------------------"
 	@echo "done!"
